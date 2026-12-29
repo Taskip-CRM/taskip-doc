@@ -11,15 +11,18 @@ import { Aside } from '@astrojs/starlight/components';
 
 - **Per-app secrets, not a shared password.** Every AI client you connect (Claude, Claude Code,
   Claude Desktop, Cursor, VS Code, ChatGPT, or anything else) gets its own unique secret, generated
-  from **Settings → MCP Server**. Compromising one client's secret doesn't expose the others.
-  Claude's web app is the one exception — it signs in through your browser instead of using a
-  secret at all.
+  from **Settings → Integrations & Developers → MCP Server**. Compromising one client's secret
+  doesn't expose the others. Claude's web app is the one exception — it signs in through your
+  browser instead of using a secret at all.
 - **Scoped to your workspace.** A connection can only see and act on the workspace it was
   generated in, never another workspace, even on the same Taskip account.
 - **Revocable instantly.** Revoking a connection from Settings disconnects that AI client
   immediately, no restart or propagation delay.
 - **Every action is logged.** Tool calls made through a connection are recorded (which tool ran,
   when, and whether it succeeded), so you can audit what an AI assistant actually did.
+- **Tool safety hints.** Each tool carries MCP annotations (read-only, destructive, idempotent) so
+  clients like Claude, Cursor, and ChatGPT can ask for confirmation before actions that delete or
+  overwrite data. Your Taskip role and plan limits are still enforced on every call.
 
 <Aside type="danger">
   Never paste your secret into a prompt, a shared document, or a public repository. Treat it
@@ -30,7 +33,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 **Is the MCP server available on my plan?**
 The MCP server connects to any Taskip workspace with AI/MCP access enabled. Check
-**Settings → MCP Server** — if you see the **Set Up MCP** button, you have access.
+**Settings → Integrations & Developers → MCP Server** — if you see the **Set Up MCP** button,
+you have access.
 
 **Can I connect more than one AI client at once?**
 Yes. Start a separate connection for each client (Claude, Claude Code, Claude Desktop, Cursor,
@@ -38,8 +42,8 @@ VS Code, ChatGPT, etc.). Each gets its own secret (or its own signed-in session,
 app) and can be revoked independently without affecting the others.
 
 **Can I revoke access?**
-Yes, at any time, from **Settings → MCP Server**. Revoking a connection disconnects that client
-immediately.
+Yes, at any time, from **Settings → Integrations & Developers → MCP Server**. Revoking a
+connection disconnects that client immediately.
 
 **Does this work with ChatGPT?**
 Yes. ChatGPT connects as a native custom connector under Developer Mode, no bridge required. See

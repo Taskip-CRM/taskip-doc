@@ -1,63 +1,53 @@
 ---
 title: How To Configure Propovoice Integration
+description: >-
+  Connect your WordPress Propovoice plugin to Taskip with an application
+  password and import Propovoice contacts into Taskip.
 sidebar:
-  order: 4
+  order: 3
 ---
 **Propovoice integration allows you to import contacts from your WordPress Propovoice plugin directly into Taskip. Below are the steps to create an API application password from WordPress and use it to connect Propovoice within Taskip.**
 
-## **Part 1: Create an API Application Password in WordPress**
+## Part 1: Create an API Application Password in WordPress
 
-1. **Navigate to Settings in Propovoice**
-   - **Log into your WordPress dashboard.**
-   - **From the main menu, click on Propovoice (highlighted by label `1` in the image).**
-   - **In the Propovoice menu, select Settings (highlighted by label `2`).**
-1. **Create a New Application Password**
-   - **Within the Settings section, find the Public API Settings area.**
-   - **Enter a name for the new application password under the New Application Password Name field (highlighted by label `3`). This name helps you identify the password’s purpose.**
-   - **Click on the Create new Application Password button (highlighted by label `4`). This will generate a new application password that you will use later to connect to Taskip.**
-   - **Make sure to copy the generated password as you will need it to set up the integration.**
+1. Log into your WordPress dashboard.
+2. From the main menu, click **Propovoice**, then open **Settings**.
+3. Find the **Public API Settings** area.
+4. Enter a name for the new application password under **New Application Password Name**. This name helps you identify the password's purpose.
+5. Click **Create new Application Password**. Copy the generated password; you will need it to connect Propovoice to Taskip.
 
-## **Part 2: Connect Propovoice in Taskip Integration Settings**
+## Part 2: Connect Propovoice in Taskip
 
-1. **Go to Taskip Settings**
+1. Go to **Settings → Integrations**.
+2. Find the **Propovoice** card under **Marketing & CRM** (you can also use the category filter at the top of the page).
+3. Click **Connect**. The **Propovoice Settings** window opens.
+4. Fill in:
+   - **Website**: your WordPress website URL where Propovoice is installed, starting with `https://`.
+   - **Username**: the username associated with your WordPress account.
+   - **App Password**: the application password you generated in Part 1. Use an application password, not your login password.
+5. Optional: click **Test connection** to check the login before saving.
+6. Click **Connect** to save and verify the login. The card shows **Connected**.
 
-   - **Log into your Taskip account.**
-   - **Click on your profile at the top-right corner of the page.**
-   - **Select Settings from the dropdown menu (as shown in the below image).**
+To update the connection later, click **Manage**. The App Password is masked and never shown again; leave it blank to keep the saved password. Click **Save changes** when done.
 
-1. **Access Integration Settings**
+Clicking **Disconnect** asks for confirmation. Taskip will no longer be able to import from your Propovoice site, but contacts already imported stay in Taskip.
 
-   - **In the Settings section, find and click on Integrations from the sidebar (highlighted by label `1`).**
-   - **Find the Propovoice integration option in the integrations list.**
-   - **Click on the Settings icon next to Propovoice (highlighted by label `2`).**
+{% table %}
+---
+- **Note:** The Propovoice card is dimmed with an **Upgrade** badge if your plan does not include the Propovoice integration.
+{% /table %}
 
-1. **Enter Propovoice Credentials**
+## Part 3: Import Propovoice Contacts into Taskip
 
-   - **A modal window titled Propovoice Settings will appear.**
-   - **Fill in the following details:**
-     - **Website: Enter your WordPress website URL where Propovoice is installed.**
-     - **Username: Enter the username associated with your WordPress account.**
-     - **Application Password: Paste the application password you generated in Part 1.**
-   - **Click on the Submit button to save the credentials.**
+**After successfully configuring the Propovoice integration, you can import your contacts from Propovoice directly into Taskip. Here's how you can do it:**
 
-1. **Connect Propovoice**
+1. Go to the **Contacts** section from the left sidebar.
+2. Click the dropdown arrow beside **+ Add Contact**.
+3. Select **Import From Propovoice**.
+4. Your existing Propovoice contacts are imported into Taskip.
 
-   - **Once the details are correctly entered and submitted, Propovoice will be connected with Taskip.**
-   - **You can now import your existing Propovoice contacts seamlessly into Taskip.**
+## Troubleshooting
 
-**By following these steps, you will successfully integrate Propovoice with Taskip, allowing you to manage and import your contacts directly into the Taskip platform for streamlined workflow and data management.**
-
-## **Part 3: Import Propovoice Contacts into Taskip**
-
-**After successfully configuring the Propovoice integration, you can import your contacts from Propovoice directly into Taskip. Here’s how you can do it:**
-
-1. **Navigate to the Contacts Section**
-   - **Log into your Taskip account.**
-   - **From the left sidebar, click on Contacts (highlighted by label `1` in the image).**
-1. **Open the Add Contact Menu**
-   - **Once in the Contacts section (highlighted by label `2`), locate the + Add Contact button on the top right of the page.**
-1. **Select Import From Propovoice**
-   - **Click on the dropdown arrow beside + Add Contact.**
-   - **Select Import From Propovoice from the dropdown menu (highlighted by label `3`).**
-
-**By selecting “Import From Propovoice,” your existing contacts from the Propovoice plugin in WordPress will be imported into Taskip. This process is seamless and enables you to have all your contacts consolidated within Taskip for easy management.**
+- **Test connection fails.** Check that the website starts with `https://`, the username exists in WordPress, and you pasted an application password rather than the normal login password.
+- **The card is dimmed.** Your plan does not include Propovoice; the badge shows the plan that unlocks it.
+- **You forgot the application password.** Create a new application password in WordPress, then click **Manage** in Taskip and save the new password.

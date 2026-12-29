@@ -1,0 +1,50 @@
+---
+title: How To Configure Xero Integration
+description: >-
+  Connect Xero to Taskip to sync clients, invoices and payments, map accounts
+  and tax rates, and review sync logs.
+sidebar:
+  order: 4
+---
+The Xero integration syncs clients, invoices and payments between Taskip and your Xero organisation. You connect with your Xero account, then choose which account, tax rate and bank account new records use.
+
+## Before you start
+
+- The **Invoices** module must be turned on in your workspace.
+- You need the **Integrations** settings permission.
+- You need access to the Xero organisation you want to connect.
+
+## Connect Xero
+
+1. Go to **Settings → Integrations** and find the **Xero** card under **Accounting**.
+2. Click **Connect**.
+3. Sign in to Xero and choose the organisation to allow access.
+4. You return to Taskip and the card shows **Connected** with the organisation name. If recent syncs have errors, a warning icon and the error count appear next to it.
+
+## Map accounts and tax
+
+Open the Xero settings from the card and go to the **Tax & Account Mapping** tab:
+
+1. **Default Account Code**: the income account used on invoice lines sent to Xero. Only active accounts are listed.
+2. **Default Tax Rate**: the tax rate applied to invoice lines. Only active tax rates are listed.
+3. **Default Bank Account (for payments)**: the bank account payments are deposited into.
+4. **Invoice Push Status**: the status applied when invoices are pushed to Xero — **Draft**, **Submitted** or **Authorised**.
+5. Click **Save Settings**.
+
+## Sync on demand
+
+Use **Sync Contacts** or **Sync Invoices** in the Xero settings window to queue a sync straight away. Automatic syncing continues in the background.
+
+## Sync logs
+
+The **Sync Logs** tab lists every sync and its result. You can retry failed items, select and delete individual logs, delete logs older than 7, 30 or 90 days, or clear all logs.
+
+## Disconnect
+
+Click **Disconnect** and confirm. Syncing stops, but data already in Xero is not deleted and new contacts, invoices and payments no longer sync automatically.
+
+## Troubleshooting
+
+- **The connection fails or returns to Not Connected.** Try connecting again and make sure you approve access for the correct Xero organisation.
+- **Invoices fail to sync.** Check that an account code, tax rate and bank account are selected and saved in **Tax & Account Mapping**, then retry from **Sync Logs**.
+- **The connected card shows an error count.** Open the settings window and check recent entries in **Sync Logs**; the entry shows why the sync failed.

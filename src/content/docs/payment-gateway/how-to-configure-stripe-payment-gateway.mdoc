@@ -1,50 +1,42 @@
 ---
 title: How to configure Stripe Payment Gateway
+description: >-
+  Connect Stripe with Stripe Connect or your own API keys so clients can pay
+  invoices and service orders by card.
 sidebar:
   order: 4
 ---
-**Step 1: Navigate to Payment Methods in Taskip**
+Stripe lets clients pay invoices and service orders by card on a secure checkout page. You can connect it with **Stripe Connect** or use your own API keys.
 
-- Open Taskip Dashboard.
-- Go to **Settings > Payment Methods**.
-- Click on **Stripe** from the available payment gateways.
+## Open Stripe settings
 
-**Step 2: Get API Keys from Stripe**
+Go to **Settings → Taxes & Payments → Payment Methods** and click the **Stripe** row to open **Configure Stripe**.
 
-- Log in to your Stripe account.
-- Go to **Developers > API Keys**.
-- Copy your **Secret Key** and **Publishable Key**.
-- Use **Test keys** if you want to run test transactions before going live.
+## Option 1: Connect with Stripe (recommended)
 
-**Step 3: Configure Stripe in Taskip**
+1. Click **Connect with Stripe**.
+2. You are redirected to Stripe. Approve access for your Stripe account. Payments go straight to your own Stripe account.
+3. You return to Taskip and see **Stripe connected successfully**. The sheet shows the Stripe account as **Connected**.
+4. To disconnect, use **Disconnect Gateway** in the Stripe sheet.
 
-- In Taskip’s Stripe Settings:
-  - Paste the **Secret Key** and **Publishable Key**.
+## Option 2: Use your own API keys
 
-  - Toggle **Test Mode** if you want to test transactions first.
+1. In the Stripe sheet, open **Advanced: use your own API keys**.
+2. Log in to your Stripe account and go to **Developers → API Keys**. Copy your **Secret Key** and **Publishable key** (use test keys while testing).
+3. Paste them into Taskip's **Secret Key** and **Publishable key** fields, and paste the **Webhook Secret** shown in Taskip.
+4. Optional: turn on **Test Mode** to test transactions before going live, and **Is Default** to offer Stripe first when clients pay.
+5. Copy the **Webhook URL** from Taskip.
+6. Click **Save Changes** to complete the integration.
 
-  - Toggle **Is Default** if you want Stripe as the primary payment method.
+## Configure the webhook in Stripe
 
-  - Verify or copy the **Webhook URL**:
+1. In your Stripe account, go to **Developers → Webhooks**.
+2. Click **Add endpoint** and paste the Taskip **Webhook URL**.
+3. Select the payment events Stripe should notify Taskip about.
+4. Save the endpoint and confirm the **Webhook Secret** matches the one in Taskip.
 
-    ```
-    
-    ```
+## Troubleshooting
 
-  - The **Webhook Secret** is pre-generated:
-
-    ```
-    
-    ```
-
-**Step 4: Configure Webhook in Stripe**
-
-- In your Stripe account, go to **Developers > Webhooks**.
-- Click **Add endpoint** and paste the **Webhook URL** from Taskip.
-- Copy the **Webhook Secret** into Stripe’s webhook configuration.
-- Save the webhook settings.
-
-**Step 5: Save & Activate Stripe in Taskip**
-
-- Click **Save Changes** to complete the integration.
-- Stripe is now ready to process payments through Taskip.
+- **Stripe returns without connecting.** Try **Connect with Stripe** again and approve access; if it still fails, check that your Stripe account can accept payments.
+- **Payments are not marked as paid.** Confirm the endpoint URL in Stripe matches the Taskip Webhook URL exactly and that the signing secret is saved in Taskip.
+- **Test payments fail in live mode.** Check that **Test Mode** is off and live keys are entered if you are using your own API keys.

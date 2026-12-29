@@ -1,0 +1,51 @@
+---
+title: How To Configure ActiveCampaign Integration
+description: >-
+  Connect ActiveCampaign to Taskip to sync contacts and map statuses, events,
+  fields and webhooks.
+sidebar:
+  order: 7
+---
+The ActiveCampaign integration keeps contacts in step between Taskip and ActiveCampaign. Once connected you can choose default lists, map Taskip statuses and events to lists and tags, map custom fields, and check sync health.
+
+## Connect ActiveCampaign
+
+1. Go to **Settings → Integrations** and find the **ActiveCampaign** card under **Marketing & CRM**.
+2. Click **Connect**.
+3. In the ActiveCampaign connection tab, enter:
+   - **Account URL**: your ActiveCampaign API URL, for example `https://youraccountname.api-us1.com`.
+   - **API Key**: your ActiveCampaign API key.
+   - **Account ID**: your ActiveCampaign account ID.
+4. Click **Test Connection**. When it succeeds, the window says **"Connection verified. Click Connect to save."**
+5. Click **Connect**. The card shows **Connected**.
+
+## Settings
+
+After the account is connected, open **Manage** and go to the **Settings** tab:
+
+- **Default Lists**: choose the ActiveCampaign lists contacts are added to by default.
+- **Status → List Rules**: map a Taskip status (**active** or **inactive**) to a list, for example subscribe active contacts and unsubscribe inactive contacts.
+- **Event → Tag Rules**: apply an ActiveCampaign tag when an event happens in Taskip, such as **Contact Created**, **Invoice Paid**, **Support Ticket Resolved** or **Project Completed**.
+- **Field Mappings**: map Taskip fields (**phone_number**, **address**, **zip_code**, **timezone**, **description**) to ActiveCampaign custom fields.
+- **Webhooks**: turn on the webhook URL and copy it. In ActiveCampaign go to **Settings → Developer → Webhooks**, register the URL, and select the **Subscribe** and **Unsubscribe** events.
+
+Click **Add Rule** or **Add Mapping** to add rows, then click **Save Settings**.
+
+## Sync health
+
+The **Sync Health** tab shows sync logs and their results. From here you can:
+
+- Click **Sync All Contacts** to queue a full contact sync.
+- Retry failed log entries.
+- Delete selected logs, clear logs older than 7, 30 or 90 days, or clear all logs.
+
+## Disconnect
+
+In the **Connection** tab click **Disconnect** and confirm. Syncing stops and existing data in ActiveCampaign is not deleted.
+
+## Troubleshooting
+
+- **Test Connection fails.** Check the Account URL format and that the API key and Account ID belong to the same ActiveCampaign account.
+- **Connect stays disabled.** Run **Test Connection** successfully first.
+- **Contacts do not appear.** Check the **Sync Health** tab for failed entries and confirm the **Default Lists** and status rules are saved.
+- **Webhooks are not received.** Make sure the URL is registered in ActiveCampaign with the Subscribe and Unsubscribe events selected.

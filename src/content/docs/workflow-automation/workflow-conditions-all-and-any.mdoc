@@ -1,0 +1,45 @@
+---
+title: "Conditions: all and any (AND / OR)"
+sidebar:
+  order: 21
+---
+Conditions decide **who qualifies**. They are used in **Who can enter**, in **If / else** branches, and in the **Goal** condition. You build them from **rules**, for example *Contact type is Lead* or *Tag is VIP*.
+
+### Build a condition
+
+1. Click **Edit conditions**.
+2. Click **Add rule**. Choose a field, an operator (is, is not, contains, is empty, is any of ...) and a value. Fields with fixed choices, such as contact type, show a dropdown for the value.
+3. Add more rules if you need them.
+4. Click **Apply filters** to keep the condition, or **Clear all** to remove it.
+
+### All or any
+
+Above the rules you will see **Match [all] of these rules**.
+
+| Choice | What it means | Think of it as |
+|---|---|---|
+| **all** | A contact qualifies only if they match **every** rule. | **AND**: rule 1 **and** rule 2 |
+| **any** | A contact qualifies if they match **at least one** rule. | **OR**: rule 1 **or** rule 2 |
+
+**Examples**
+
+- *all of*: **Contact type is Lead** + **Tag is VIP**. Only VIP leads qualify.
+- *any of*: **Tag is VIP** + **Tag is Partner**. Anyone with either tag qualifies.
+
+### Groups: mixing AND and OR
+
+Need both? Click **Add group**. Each group has its own **all / any** choice, and the groups are combined by the **all / any** choice at the top.
+
+*Example: (Contact type is Lead **and** Country is Canada) **or** (Tag is VIP)*
+
+1. Group 1: match **all**: Contact type is Lead; Country is Canada.
+2. Group 2: match **all**: Tag is VIP.
+3. At the top: match **any** of the groups.
+
+A contact qualifies if they are a Canadian lead, **or** a VIP, **or** both.
+
+### Tips
+
+- With only one rule, all and any behave the same.
+- An empty condition matches everyone.
+- If a rule can no longer be evaluated (for example the field was deleted), the contact does not match it.

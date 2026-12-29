@@ -1,0 +1,78 @@
+---
+title: Triggers and steps reference
+sidebar:
+  order: 19
+---
+Everything you can use in a workflow. A workflow has **one trigger** and any number of steps after it. Which items you see depends on the modules turned on in your workspace.
+
+## Triggers (what starts a workflow)
+
+| Group | Triggers |
+|---|---|
+| **Contacts** | Contact created, updated, deleted; contact field changed; tag added, tag removed; lifecycle stage changed; owner changed; do-not-disturb changed; contacts merged; portal access given; contact joined the portal |
+| **Companies** | Company created, updated |
+| **Deals** | Deal created, stage changed, status changed (won, lost, abandoned), went stale, amount changed, close date changed, owner changed, contact removed, deleted; quotation accepted on a deal |
+| **Tasks** | Task created, completed, overdue |
+| **Email and messages** | Email received, opened, link clicked, bounced; contact replied; WhatsApp message received; inbound email from any sender; call ended; call missed |
+| **Appointments** | Booked, rescheduled, cancelled, no-show. Optionally limit to one **meeting type** |
+| **Forms** | Form submitted (choose the form) |
+| **Money** | Invoice sent, paid, overdue; payment received; subscription started or cancelled |
+| **Documents** | Document signed |
+| **Support tickets** | Ticket created, ticket replied, ticket status changed |
+| **Service catalog** | Service order placed, status changed, paid |
+| **AI** | AI score threshold crossed, AI intent detected |
+| **Other** | Manual enrollment, Date reminder |
+
+Many triggers have options so they only fire when you want, for example **Tag added** needs the tag, **Deal stage changed** needs the pipeline and optionally the stage.
+
+## Steps (what happens next)
+
+### Contact
+Create contact, Update contact field, Add tag, Remove tag, Set lifecycle stage, Assign owner, Add follower, Set do-not-disturb, Give portal access.
+
+- **Create contact**: makes a contact from text and merge fields (name, email, phone, job title, Lead or Client, owner). If a contact with the same email already exists it is reused, never duplicated. Run from a deal or company workflow, the new contact is added to that deal or company.
+- **Update contact field**: pick a built-in or custom field from the list; the value editor matches the field.
+
+### Pipeline
+Create deal, Move deal to stage, Set deal outcome, Update deal amount, Assign deal owner, Add deal follower.
+
+- **Create deal** supports pipeline, stage, name, amount, owner (the contact's owner or a chosen user), expected close in days, temperature (cold, warm, hot), currency, source, description and your **custom fields**.
+
+### Tasks
+Create task, Complete open tasks.
+
+### Messaging
+Send email (written in an editor, with merge fields), Send SMS, Send WhatsApp message, Notify team (an in-app message to team members).
+
+### Projects
+| Step | What it does |
+|---|---|
+| **Create project** | Makes a project with a name, description, priority and due date, and by default makes the contact its client. |
+| **Assign client to project** | Makes the contact in the workflow a client of the project (a portal login is created if needed). |
+| **Add team member to project** | Adds one or more team members with a role (member, lead, viewer). |
+| **Create project task** | Adds a task in the project's first column, with title, description, priority, due date and an assignee. |
+| **Change project task status** | Moves the task to In progress, In review or Done. |
+
+The project steps use the project and task created by an earlier step in the **same workflow**. A project step placed before any "Create project" step stops with a clear message.
+
+### Other
+Send webhook, Enroll in another workflow, Remove from workflow, Create invoice (add the lines, subject, currency, due date, and choose whether to send it), Add note.
+
+### Inbox
+Tag the email, Mark the email read or unread, Delete the email (for workflows started by an inbound email).
+
+## Logic steps
+
+| Step | What it does |
+|---|---|
+| **If / else** | Splits the path. Each branch has conditions; the first branch that matches is taken, otherwise the **Else** path. See [Conditions](/workflow-automation/workflow-conditions-all-and-any/). |
+| **Wait** | Pauses the contact. **For a duration** (minutes to weeks), **Until a date** (a date field or a fixed date), or **Until an event** (for example *Invoice paid*). For an event you can add a **timeout**, which gives the step a second **Timeout** path if nothing happens in time. |
+| **A/B split** | Sends contacts down different paths by percentage. **Split evenly** sets equal shares. A contact always stays on the same variant. |
+| **Goal** | Ends the workflow for a contact when they reach a goal event. |
+| **Go to** | Jumps to another step in the workflow. The list shows each step by name. |
+| **End** | The workflow stops here for this contact. |
+| **AI step** | Asks Taspi to do one task: **Classify** the contact or message, **Write a message**, **Summarise**, or **Choose a branch**. The answer is saved under an **output name** you can use in later steps as `{{vars.name}}`; classify and choose-a-branch give each answer its own path. Uses AI credits. |
+
+### Merge fields from earlier steps
+
+Pick **Insert merge field**. Under **Earlier steps** you can use values made by previous steps, for example **Project name** after **Create project**.

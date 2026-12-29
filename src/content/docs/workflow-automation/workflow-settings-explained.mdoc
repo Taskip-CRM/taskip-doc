@@ -1,0 +1,47 @@
+---
+title: Workflow settings explained
+sidebar:
+  order: 20
+---
+Click **Settings** in the top bar to open the rules that apply to **every contact** in the workflow. Here is what each option does.
+
+### Who can enter
+
+Only contacts matching these conditions are enrolled; everyone else is ignored even if the trigger fires for them. Leave it empty to enrol everyone the trigger fires for.
+
+*Example: Contact type is Lead **and** Tag is VIP* enrols only VIP leads. See [Conditions: all and any](/workflow-automation/workflow-conditions-all-and-any/) for how several rules combine.
+
+### Re-entry
+
+Decides whether a contact can go through the workflow more than once.
+
+| Option | Meaning |
+|---|---|
+| **Never, a contact enters once** | A contact is enrolled the first time only. |
+| **Always, unless already in the workflow** | A contact can enter again as soon as they have finished or left. They cannot be in the workflow twice at the same time. |
+| **After a number of days** | A contact can enter again after the number of days you set since they last entered. |
+
+### Do not disturb
+
+- Emails, texts and WhatsApp messages are **never** sent to a contact who turned do-not-disturb on for that channel. This always applies and cannot be switched off.
+- **Remove contacts who turn on do-not-disturb for every channel**: switch this on to take a contact out of the workflow the moment they block all channels.
+
+### Sending window
+
+Switch on **Only send within a window** to choose the days, the hours and the time zone (the contact's or the workspace's). Emails, texts and WhatsApp messages that fall outside the window **wait until it opens**. Other steps (such as creating a task) are not delayed.
+
+### Goal
+
+The goal is reached when the **goal event** happens for the contact (for example *Invoice paid*), or as soon as the contact matches the **goal condition** (it is checked again after changes such as a new tag or a lifecycle change). A contact who reaches the goal **leaves the workflow right away**, so they do not receive later messages they no longer need.
+
+### Replies
+
+Switch on **Stop the workflow for a contact when they reply** to take a contact out of the workflow when they reply to your email. Workflows without this switch keep running.
+
+### Errors
+
+Choose a team member under **Notify when a step fails**. If a step fails for a contact, that person gets an in-app notification with the workflow name and the reason. Choose **Nobody** to switch this off. Failures are always recorded in **Execution logs**.
+
+### The summary panel
+
+When no step is selected, the panel on the right shows a short summary: re-entry, goal, whether the workflow stops on reply, the sending window, how many contacts are active or completed, and the number of errors. Click **Edit settings** to change them.

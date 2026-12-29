@@ -1,0 +1,50 @@
+---
+title: Workflow builder overview
+sidebar:
+  order: 18
+---
+The workflow builder lets you automate work across Taskip without writing any code. You pick **what starts** the workflow (a trigger), then add the **steps** that should happen, one after another. Steps can send emails, create deals, projects and tasks, wait for something to happen, or choose a path based on a condition.
+
+### The screen at a glance
+
+| Area | What it does |
+|---|---|
+| **Top bar** | Back arrow, workflow name, status (Draft or Published), **Build with Taspi**, **Test with a contact**, **Execution logs**, **Settings**, **Tidy up**, **Save** and **Publish**. On a narrow screen some of these move into a **More** menu. |
+| **Steps list (left)** | Every step you can add: Contact, Pipeline, Tasks, Messaging, Projects, Other and the logic steps. Use the search box to find one. Click **Hide steps** if you need more room. |
+| **Canvas (middle)** | Your workflow as boxes joined by lines. Click a step to select it, drag to move it, press **Delete** to remove it. |
+| **Step settings (right)** | The settings of the selected step. With nothing selected it shows a summary of the workflow settings. |
+| **Problems (bottom)** | Anything that stops you publishing, for example a required field left empty. Click a problem to jump to that step. |
+
+### Create a workflow
+
+1. Open **Workflows** and click **Create Workflow**.
+2. Choose **Start from scratch**, **Use a template**, or **Build with Taspi** and describe what you want in plain words.
+3. Pick the **trigger**: select the first box on the canvas and choose it from the **Trigger** dropdown. Once a trigger is chosen it is changed from the trigger's own settings, not from the steps list.
+4. Add steps by clicking them in the steps list. Each new step is added after the one you have selected.
+5. Fill in each step's settings on the right. Dropdowns show real names from your workspace (tags, users, pipelines, stages, forms, meeting types, custom fields), so you never type an internal ID.
+6. Click **Save** to keep a draft, or **Publish** to turn the workflow on.
+
+### Good to know
+
+- **Dropdowns that depend on each other.** Choose a pipeline first, and the stage list shows only that pipeline's stages. For **Update contact field**, the value box changes to match the field you pick (a dropdown for a select field, a date picker for a date, and so on).
+- **Merge fields.** Click **Insert merge field** in any text box to add a value such as the contact's first name. A step can also use something an earlier step made, for example the name of a project created earlier in the same workflow.
+- **Deleting a step** reconnects the steps around it and shows an **Undo** button for a few seconds (**Ctrl/Cmd + Z** also works).
+- **Changing the trigger** of a workflow that already has trigger settings asks you to confirm first, because those settings are cleared.
+- **Leaving with unsaved changes** shows a prompt: **Stay**, **Leave without saving** or **Save and leave**.
+- **Tidy up** arranges the boxes in a clean top-to-bottom layout.
+
+### Test before you publish
+
+Click **Test with a contact**. The panel adapts to your trigger: a contact workflow asks for a contact, a company trigger asks for a company, a deal trigger asks for a deal. The first few records are listed straight away, and you can search. **Run test** shows which path the record would take and what each message would say, rendered as the recipient would see it. **Nothing is changed or sent.**
+
+### See what happened
+
+**Execution logs** lists every contact that went through the workflow, step by step, including the reason a step was skipped or failed.
+
+### Related pages
+
+- [Triggers and steps reference](/workflow-automation/workflow-triggers-and-steps-reference/)
+- [Workflow settings explained](/workflow-automation/workflow-settings-explained/)
+- [Conditions: all and any](/workflow-automation/workflow-conditions-all-and-any/)
+- [Example: from a signed document to a finished project](/workflow-automation/example-signed-document-to-project/)
+- [Upgrading an older workflow](/workflow-automation/upgrade-an-older-workflow/)

@@ -1,72 +1,41 @@
 ---
 title: How to configure Cloudflare Turnstile
+description: >-
+  Protect Taskip forms from spam and bots by connecting your Cloudflare
+  Turnstile site key and secret key.
 sidebar:
   order: 1
 ---
-**If you’re looking for an efficient and user-friendly way to protect your forms from spam and bots, Cloudflare Turnstile is a powerful solution. Unlike traditional CAPTCHAs, Cloudflare Turnstile is designed to be lightweight, privacy-first, and frictionless for your users. In this article, we will walk you through the steps to configure Cloudflare Turnstile for your forms.**
+Cloudflare Turnstile protects your public forms from spam and bots. It is lightweight, privacy-first and often validates visitors without any interaction. Taskip uses the **Site Key** and **Secret Key** from your Turnstile widget.
 
-## **What is Cloudflare Turnstile?**
+## Create a Turnstile widget
 
-**Cloudflare Turnstile is an anti-bot solution that enhances user experience by making CAPTCHAs less intrusive and more efficient. Instead of challenging users with complex puzzles, it uses a combination of behavioral and context-based analysis to determine whether a user is a human or a bot, often without requiring any user interaction.**
+1. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com/) and open **Turnstile**.
+2. Add a widget for your site and add the domains where your forms are hosted.
+3. Copy the **Site Key** and **Secret Key** shown for the widget.
 
-## **How to Configure Cloudflare Turnstile**
+## Connect Cloudflare Turnstile in Taskip
 
-### **Step 1: Access Your Dashboard**
+1. Go to **Settings → Integrations** and find the **Cloudflare Turnstile** card under **Form protection**.
+2. Click **Connect**. The **Cloudflare Turnstile Settings** window opens.
+3. Paste the **Site Key** and **Secret Key**.
+4. Optional: click **Test connection** to check the keys before saving.
+5. Click **Connect** to save. The card shows **Connected** and records the last saved time.
 
-1. **Log in to Your Account: Access your platform where Cloudflare Turnstile needs to be integrated.**
-1. **Go to Integration Settings: Head over to the `Settings` section and look for `Integration Settings` where you can configure CAPTCHA settings.**
+To change the keys later, click **Manage**. The Secret Key is masked and never shown again; leave it blank to keep the saved key, or paste a new one. Then click **Save changes**.
 
-### **Step 2: Locate Cloudflare Turnstile Settings**
+Clicking **Disconnect** asks for confirmation and warns that your forms will stop showing the Turnstile check and will accept submissions without it.
 
-1. **Find Cloudflare Turnstile: In the integration settings, you should see an option for “Cloudflare Turnstile.”**
-1. **Click on the Settings Icon: Select the settings gear icon to configure the Turnstile settings.**
+## Add Cloudflare Turnstile to your forms
 
-### **Step 3: Set up Cloudflare Turnstile Keys**
+1. Open **Forms** and edit the form you want to protect.
+2. Drag the **Recaptcha** field from the field options into the form.
+3. Click the field and, under **Field Settings**, set **Provider** to **Cloudflare Turnstile**.
+4. Save the form. The Turnstile check now appears on the published form.
 
-1. **Enter Site Key and Secret Key:**
-   - **To integrate Cloudflare Turnstile, you need two keys: a Site Key and a Secret Key.**
-   - **If you don’t have these keys, head over to the [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) dashboard and register your site. Cloudflare will provide you with both keys.**
-1. **Configure Your Keys:**
-   - **Copy and paste the Site Key into the respective field.**
-   - **Do the same for the Secret Key.**
-1. **Save the Configuration: Once the keys are entered, click the Submit button to save the settings.**
+## Troubleshooting
 
-### **Step 4: Add Cloudflare Turnstile to Your Forms**
-
-1. **Navigate to Form Builder:**
-   - **Go to the form builder within your platform or CMS where you wish to enable Cloudflare Turnstile.**
-1. **Add Turnstile Field:**
-   - **In the form field options, look for `Recaptcha` or a similar field type.**
-   - **Drag and drop the `Recaptcha` field into your form.**
-1. **Choose Provider as Cloudflare Turnstile:**
-   - **Click on the reCAPTCHA field settings.**
-   - **Under the `Provider` dropdown, select Cloudflare Turnstile as your CAPTCHA provider.**
-1. **Save the Form: Save your changes to the form to apply the Cloudflare Turnstile protection.**
-
-### **Step 5: Test Your Form**
-
-1. **Preview the Form: To ensure that Cloudflare Turnstile is working as expected, preview or access the form from the frontend.**
-1. **Check for Proper Validation: The Turnstile CAPTCHA should appear without interrupting the user experience, providing smooth validation without unnecessary friction.**
-
-## **Benefits of Using Cloudflare Turnstile**
-
-- **Frictionless User Experience: Turnstile reduces the inconvenience to users by detecting bots without user interaction whenever possible.**
-- **Privacy-First Solution: Unlike traditional CAPTCHAs, Cloudflare Turnstile respects user privacy by minimizing data collection.**
-- **Improved Security: The behavioral and context-based analysis provides robust security against bots and automated attacks.**
-- **Easy Integration: Adding Cloudflare Turnstile to your forms is a simple process with minimal configuration needed.**
-
-## **Troubleshooting Tips**
-
-1. **Invalid Site or Secret Key:**
-   - **If you encounter an error stating “Invalid Site Key or Secret Key,” double-check that you copied the correct keys from Cloudflare and pasted them without any extra spaces.**
-1. **CAPTCHA Not Displaying on Form:**
-   - **Make sure that you have saved the form after adding the Cloudflare Turnstile field.**
-   - **Ensure that JavaScript is enabled in your browser, as some CAPTCHA validations rely on client-side scripts.**
-1. **Issues with Turnstile Behavior:**
-   - **If you experience unexpected behavior or errors, check Cloudflare’s documentation or reach out to their support for assistance.**
-
-## **Conclusion**
-
-**Configuring Cloudflare Turnstile is a straightforward process that significantly enhances your form’s security while providing a smooth user experience. By following these steps, you can protect your forms from bots and spam without compromising on user convenience. Turnstile’s innovative approach makes it a superior choice over traditional CAPTCHAs, ensuring that your forms are both secure and user-friendly.**
-
-**Start implementing Cloudflare Turnstile today and enjoy hassle-free protection for your online forms!**
+- **"Invalid Site Key" or "Invalid Secret Key".** Copy the keys again from the Cloudflare Turnstile dashboard and paste them without extra spaces. Check that the form's domain is added to the widget.
+- **The card does not connect.** Use **Test connection** to see the result; the keys must belong to the same Turnstile widget.
+- **No check appears on the form.** Make sure the form is saved after adding the **Recaptcha** field and that **Provider** is set to **Cloudflare Turnstile**.
+- **The check does not load.** Check that JavaScript is enabled in the visitor's browser and that no other script is blocking it.

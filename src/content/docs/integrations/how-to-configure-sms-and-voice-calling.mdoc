@@ -1,0 +1,46 @@
+---
+title: How To Configure Twilio SMS and Voice Calling
+description: >-
+  Send SMS through Twilio and call contacts from the browser using Twilio Voice
+  or Telnyx. Calls are logged on the contact's Conversations tab.
+sidebar:
+  order: 12
+---
+The **Messaging & SMS** section of **Settings → Integrations** has two separate cards: **Twilio SMS** for text messages and **Voice calling** for browser calls. You can use either one on its own.
+
+## Twilio SMS
+
+Use **Twilio SMS** to send SMS notifications to clients through your Twilio account.
+
+1. Go to **Settings → Integrations** and find the **Twilio SMS** card under **Messaging & SMS**.
+2. Click **Connect**.
+3. Enter:
+   - **Account SID**: starts with `AC`, shown in the Twilio Console dashboard under **Account Info**.
+   - **Auth Token**: also under **Account Info** in the Twilio Console.
+   - **From Number**: a Twilio phone number in E.164 format, for example `+12015551234`.
+4. Click **Test Connection**. The window shows **Credentials verified** when the credentials work.
+5. Click **Connect** to save. The card shows **Connected**.
+
+To change the credentials later, click **Edit credentials**, update the fields and save. To stop sending SMS, click **Disconnect** and confirm. Your saved credentials are kept, so you can turn SMS back on with **Reconnect**.
+
+## Voice calling
+
+Use **Voice calling** to call contacts from the browser with **Twilio Voice** or **Telnyx**. Calls are logged on the contact's **Conversations** tab.
+
+1. Go to **Settings → Integrations** and open **Voice calling** under **Messaging & SMS**.
+2. Pick a provider: **Twilio** or **Telnyx**. Only one provider is active at a time.
+3. Enter the provider's credentials:
+   - **Twilio**: **Account SID**, **Auth Token**, **API Key SID**, **API Key Secret**, **TwiML App SID** and **Caller ID**. The Caller ID is a phone number you own in E.164 format. Twilio's voice URL is set for you when you connect.
+   - **Telnyx**: **API Key**, **Connection ID**, **Public Key** and **Caller ID**.
+4. Twilio only: turn on **Record calls** if you want calls recorded. The person you call hears "This call is being recorded." before being connected. You are responsible for following the call recording and consent laws that apply to you and the people you call.
+5. Save the connection. The card shows **Connected · Twilio** or **Connected · Telnyx**.
+6. After connecting, the window shows the **Webhook URL** with a copy button if you need it for the provider.
+
+To switch providers, connect the other provider. To stop calling, click **Disconnect** and confirm.
+
+## Troubleshooting
+
+- **Twilio SMS says the Account SID must start with "AC".** Copy the Account SID from the Twilio Console; it always starts with `AC`.
+- **Test Connection fails.** Check the credentials in the provider's dashboard and confirm the **From Number** or **Caller ID** belongs to the same account and uses `+` and the country code.
+- **Twilio needs a saved token to test.** Leave the Auth Token or API Key Secret field blank to test the saved value; only enter a new one when replacing it.
+- **The voice card says Not connected.** Open the card, choose the provider, finish the fields and save again.

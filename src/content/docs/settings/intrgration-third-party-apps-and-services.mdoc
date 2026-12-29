@@ -1,59 +1,221 @@
 ---
-title: 'Intrgration: Third-Party Apps and Services'
+title: 'Integrations: Third-Party Apps and Services'
+description: >-
+  Connect Taskip with email, payment, accounting, meeting, messaging, marketing,
+  analytics, storage, support and AI services from one settings page.
 sidebar:
   order: 6
 ---
-**Integrations** extend Taskip’s functionality by connecting it with the tools you already use.\
-\
-From importing contacts and managing conversations to securing forms and automating workflows, integrations help streamline your daily operations.
+**Integrations** extend Taskip's functionality by connecting it with the tools you already use. From receiving email and taking payments to syncing accounting, sending SMS, tracking conversions and protecting forms, integrations help streamline your daily operations.
 
-**Available Integrations:**
+## Open the Integrations page
+
+1. Go to **Settings → Integrations**. It sits in the **Integrations & Developers** group in the settings menu.
+2. Use the category filters at the top to narrow the page: **All**, **Email inbox**, **Email delivery**, **Payment gateways**, **Accounting**, **Meetings & calendar**, **Messaging & SMS**, **Marketing & CRM**, **Analytics & tracking**, **Automation**, **File storage**, **Support**, **Form protection**, and **AI**.
+3. Find the integration card you want and click its action button. Each card has its own settings window, or a link to the page where that service is configured.
+
+You need the **Integrations** settings permission to change anything on this page. Roles that can view but not edit the page see it read-only, with the notice "You can view this page but your role cannot change it."
 
 {% table %}
 ---
-- **Integration**
-- **Purpose**
----
-- Propovoice
-- Import contacts from existing Propovoice plugin
----
-- WhatsApp
-- Manage client conversations from WhatsApp within Taskip
----
-- Google reCAPTCHA
-- Add CAPTCHA protection to forms
----
-- Cloudflare Turnstile
-- Alternative CAPTCHA solution for forms
----
-- Zapier
-- Create automated workflows between Taskip and other apps
----
-- Google Meet
-- Schedule and manage Google Meet meetings
----
-- Zoom
-- Schedule and manage Zoom meetings
----
-- Envato
-- Verify customer purchase codes for support tickets
+- **Note:** A category only appears when its module is turned on in the workspace. For example, Accounting appears when Invoices is on, Meetings & calendar when Meetings is on, and Support when Support Tickets is on. Adding `?category=accounting` (or another category ID) to the page address opens that category directly.
 {% /table %}
 
-1. Go to **Settings → Integrations**
+## Card states and actions
 
-![](./intrgration-third-party-apps-and-services/content/image-89.png)
+Every card uses the same status labels and action buttons, so a badge always means the same thing:
 
-2. Locate the integration you want to enable.
-1. Click on the **Settings icon.**
+{% table %}
+---
+- **Status**
+- **What it means**
+- **Button**
+---
+- **Checking...**
+- The status is still being read.
+- Disabled
+---
+- **Not connected**
+- Nothing is saved yet, or the integration is disconnected.
+- **Connect**
+---
+- **Connected**
+- Saved and, where the service can be checked, verified.
+- **Manage**
+---
+- **Needs attention**
+- Saved, but expired, rejected, or the session or sync is failing. The line under the description says what to fix.
+- **Reconnect**
+---
+- **We couldn't check...** (error)
+- The status itself could not be read.
+- **Retry**
+{% /table %}
 
-![](./intrgration-third-party-apps-and-services/content/image-89.png)
+When a card is connected, its detail line can show the connected account email, the last saved date, or the names of connected calendars. If the integration list fails to load, a banner at the top of the page says **"Some statuses may be out of date. We couldn't refresh your integrations."** with a **Try again** button.
 
-4. Follow the on-screen instructions based on the integration type:
-   - **OAuth-based services** (Google Meet, Zoom):\
-     Sign in and authorize access.
-   - **API-based services** (Zapier, Envato):\
-     Enter your API credentials.
-   - **CAPTCHA services** (Google reCAPTCHA, Cloudflare Turnstile):\
-     Enter your **Site Key** and **Secret Key**.
-1. Complete the authorization process when prompted.
-1. Once connected, the integration status will change from Inactive to Connected.
+If your plan does not include an integration, its card stays visible but dimmed and disabled, with an **Upgrade** badge naming the plan that unlocks it. Some cards link to a dedicated settings page instead of opening a window on the Integrations page (see the table below).
+
+## Available integrations
+
+{% table %}
+---
+- **Category**
+- **Integration**
+- **What it does**
+- **Where you set it up**
+---
+- Email inbox
+- Gmail
+- Connect a Gmail mailbox with Google sign-in. You can also use your own Google app.
+- Integrations page (dialog)
+---
+- Email inbox
+- IMAP / Webmail
+- Connect Outlook, Yahoo, Zoho or any other mailbox with IMAP and SMTP.
+- Integrations page (dialog)
+---
+- Email delivery
+- SendGrid, Mailgun, Postmark, Amazon SES, Resend, Brevo
+- Send your workspace's emails through your own provider.
+- **Settings → Email & WhatsApp → Email Provider**
+---
+- Payment gateways
+- All payment methods shown in your workspace
+- Let clients pay invoices and service orders with each method. See [Payment Methods Configuration](/settings/payment-methods-configuration/).
+- **Settings → Taxes & Payments → Payment Methods**
+---
+- Accounting
+- Xero
+- Sync clients, invoices and payments with Xero. Requires the Invoices module.
+- Integrations page (dialog)
+---
+- Accounting
+- QuickBooks
+- Sync clients, invoices and payments with QuickBooks Online. Requires the Invoices module.
+- Integrations page (dialog)
+---
+- Accounting
+- MYOB
+- Sync clients, invoices and payments with a MYOB cloud company file. Requires the Invoices module.
+- Integrations page (dialog)
+---
+- Meetings & calendar
+- Google Meet
+- Generate Google Meet links for meetings. Requires the Meetings module.
+- Integrations page (dialog)
+---
+- Meetings & calendar
+- Zoom
+- Schedule, manage and join Zoom meetings. Requires the Meetings module.
+- Integrations page (dialog)
+---
+- Meetings & calendar
+- CalDAV Calendar
+- Save events to iCloud, Nextcloud, Fastmail, cPanel or any CalDAV calendar.
+- **Settings → Meetings → Integrations**
+---
+- Messaging & SMS
+- WhatsApp
+- Connect a WhatsApp Business account and manage conversations in the WhatsApp inbox.
+- Integrations page (dialog), then the WhatsApp page
+---
+- Messaging & SMS
+- Twilio SMS
+- Send text messages from your workspace through Twilio.
+- Integrations page (dialog)
+---
+- Messaging & SMS
+- Voice calling
+- Call contacts from the browser with Twilio Voice or Telnyx. Calls are logged on the contact's Conversations tab.
+- Integrations page (dialog)
+---
+- Marketing & CRM
+- ActiveCampaign
+- Sync contacts and map Taskip statuses, events and fields to ActiveCampaign lists, tags and fields.
+- Integrations page (dialog)
+---
+- Marketing & CRM
+- Propovoice
+- Import contacts from your WordPress Propovoice plugin.
+- Integrations page (dialog)
+---
+- Analytics & tracking
+- Google Tag Manager
+- Add a GTM web container to fire tags and pixels on your client portal and public pages.
+- Integrations page (dialog)
+---
+- Analytics & tracking
+- Google Analytics (GA4)
+- Send page visits and conversions to a GA4 property.
+- Integrations page (dialog)
+---
+- Analytics & tracking
+- Facebook Pixel
+- Send conversion events to Meta with the Conversions API.
+- Integrations page (dialog)
+---
+- Analytics & tracking
+- TikTok Pixel
+- Send conversion events to TikTok.
+- Integrations page (dialog)
+---
+- Automation
+- Zapier
+- Connect Taskip with thousands of apps using your workspace domain and API secret key.
+- Integrations page (dialog)
+---
+- File storage
+- Google Drive
+- Connect Google Drive to import files into Taskip.
+- Integrations page (Connect button)
+---
+- Support
+- Envato
+- Verify customer purchase codes inside support tickets. Requires the Support Tickets module.
+- Integrations page (dialog)
+---
+- Form protection
+- Google reCAPTCHA
+- Protect public forms with Google reCAPTCHA.
+- Integrations page (dialog)
+---
+- Form protection
+- Cloudflare Turnstile
+- Protect public forms with Cloudflare Turnstile.
+- Integrations page (dialog)
+---
+- AI
+- OpenAI, DeepSeek
+- Run AI features on your own API key so they use no AI credits.
+- **Settings → AI & MCP → AI Keys**
+{% /table %}
+
+## How key-based integrations connect
+
+Several integrations (Propovoice, Google reCAPTCHA, Cloudflare Turnstile, ActiveCampaign, Twilio SMS and others) ask for credentials in a settings window:
+
+1. If the card is not connected, the window shows short steps for getting the keys and a **Read the full guide** link when a guide is available.
+2. Fill in the fields. Required fields are marked with an asterisk.
+3. Use **Test connection** to check the credentials against the provider before saving. The result says whether they worked, were rejected, or could not be reached.
+4. Click **Connect** to save. Once connected, the same window is opened with **Manage**.
+5. To update later, change the fields and click **Save changes**. Secrets are masked and never shown again; leave a secret field blank to keep the saved one.
+6. **Disconnect** asks for confirmation and explains what stops working. Data already on either side is not deleted.
+
+## Integration guides
+
+- [WhatsApp Integration](/integrations/whatsapp-integration/)
+- [Google reCAPTCHA](/integrations/how-to-configure-google-recaptcha/)
+- [Cloudflare Turnstile](/integrations/how-to-configure-cloudflare-turnstile/)
+- [Propovoice](/integrations/how-to-configure-propovoice-integration/)
+- [Xero](/integrations/how-to-configure-xero-integration/)
+- [QuickBooks](/integrations/how-to-configure-quickbooks-integration/)
+- [MYOB](/integrations/how-to-configure-myob-integration/)
+- [ActiveCampaign](/integrations/how-to-configure-activecampaign-integration/)
+- [Zapier](/integrations/how-to-connect-zapier/)
+- [Envato](/integrations/how-to-use-envato-integration/)
+- [Google Drive](/integrations/how-to-connect-google-drive/)
+- [Analytics and tracking (GTM, GA4, Facebook Pixel, TikTok Pixel)](/integrations/how-to-add-analytics-and-tracking/)
+- [Twilio SMS and voice calling](/integrations/how-to-configure-sms-and-voice-calling/)
+
+Related guides: [IMAP / Webmail connections](/emails/imap-webmail-connections/), [SMTP configuration](/settings/smtp-configuration/), [Payment methods](/settings/payment-methods-configuration/), [Bring your own AI key](/settings/bring-your-own-ai-key/), [CalDAV calendar](/meeting-scheduler/how-to-connect-a-caldav-calendar/), and [Webhooks](/settings/webhooks/).

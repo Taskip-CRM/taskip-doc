@@ -1,0 +1,50 @@
+---
+title: How To Configure QuickBooks Integration
+description: >-
+  Connect QuickBooks Online to Taskip to sync clients, invoices and payments,
+  choose deposit and tax defaults, and review sync logs.
+sidebar:
+  order: 5
+---
+The QuickBooks integration syncs clients, invoices and payments between Taskip and QuickBooks Online.
+
+## Before you start
+
+- The **Invoices** module must be turned on in your workspace.
+- You need the **Integrations** settings permission.
+- You need access to the QuickBooks Online company you want to connect.
+
+## Connect QuickBooks
+
+1. Go to **Settings → Integrations** and find the **QuickBooks** card under **Accounting**.
+2. Click **Connect**.
+3. Sign in to Intuit and authorise Taskip for your QuickBooks Online company.
+4. You return to Taskip and the card shows **Connected**.
+
+## Settings & Mapping
+
+Open the QuickBooks settings from the card and go to the **Settings & Mapping** tab:
+
+1. **Default Deposit Account** (required): the bank account payments are deposited into. Required for pushing payments to QuickBooks.
+2. **Default Tax Code** (required): the tax code applied to invoice lines. Required for tax calculation. If the list is empty, create a tax rate in QuickBooks under **Taxes → Set up tax → Add tax rate**.
+3. **Default Line Item**: the line item used when pushing invoices without a mapped product.
+4. **Invoice Number Strategy**: choose **Use Taskip number** or **Auto-assign by QuickBooks**.
+5. Click **Save Settings**.
+
+## Sync on demand
+
+Use **Sync Contacts** or **Sync Invoices** in the settings window to queue a sync immediately.
+
+## Sync logs
+
+The **Sync Logs** tab lists every sync with its result. Failed items can be retried, and you can delete selected logs, clear logs older than 7, 30 or 90 days, or clear all logs.
+
+## Disconnect
+
+Click **Disconnect** and confirm. Syncing stops, but existing data in QuickBooks is not deleted; new contacts, invoices and payments no longer sync automatically.
+
+## Troubleshooting
+
+- **"Connect" does not finish.** Try again and make sure you approve access for the correct QuickBooks Online company.
+- **Invoices fail to sync.** Check that the required deposit account and tax code are selected, then retry the failed entry in **Sync Logs**.
+- **Tax code list is empty.** Add an active tax rate in QuickBooks, then reopen the settings window.

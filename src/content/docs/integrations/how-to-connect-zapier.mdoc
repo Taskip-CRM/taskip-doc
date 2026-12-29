@@ -1,0 +1,35 @@
+---
+title: How To Connect Zapier
+description: >-
+  Connect Taskip to Zapier using your workspace domain and API secret key to
+  automate workflows with thousands of apps.
+sidebar:
+  order: 8
+---
+Zapier connects Taskip with thousands of other apps without code. To connect, copy your Taskip domain and API secret key from the Zapier card and use them in your Zapier connection.
+
+## Get your Taskip credentials
+
+1. Go to **Settings → Integrations** and find the **Zapier** card under **Automation**.
+2. Click **Connect** (or **Manage** if it is already configured).
+3. In the **Zapier Automation Tool Settings** window, copy:
+   - **Your Domain**: your Taskip workspace address shown as `https://your-domain`. Use the copy icon next to the field.
+   - **API Secret Key**: click the copy icon to copy the key, or click **Regenerate Key** to create a new one.
+4. Keep the API secret key confidential. If it is exposed, regenerate it and update Zapier with the new key.
+
+## Connect in Zapier
+
+1. In Zapier, add a Taskip app connection.
+2. Paste the **Your Domain** value and the **API Secret Key** when Zapier asks for them.
+3. Finish the connection and build your Zap with Taskip triggers and actions.
+
+{% table %}
+---
+- **Note:** Regenerating the key immediately invalidates the old key. Update every Zapier connection that uses it.
+{% /table %}
+
+## Troubleshooting
+
+- **Zapier says the credentials are invalid.** Copy both values again from the card and check that the domain includes `https://` and matches your workspace address.
+- **The card shows Not connected.** Open the card from **Automation** and follow the steps above to copy the values from the settings window.
+- **Zapier worked before and now fails.** The key may have been regenerated. Update Zapier with the current key.

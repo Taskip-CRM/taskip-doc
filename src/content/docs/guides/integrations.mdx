@@ -1,75 +1,39 @@
 ---
 title: Integrations
-description: Connect Taskip with Slack, GitHub, Zapier, and more to automate your workflows.
+description: Connect Taskip with email, payments, accounting, meetings, messaging, marketing, analytics, storage, support and AI services.
 sidebar:
   order: 4
 ---
 
-import { Tabs, TabItem, Aside, Card, CardGrid } from '@astrojs/starlight/components';
-
 # Integrations
 
-Taskip connects with the tools your team already uses. Find all integrations at **Workspace Settings → Integrations**.
+Taskip connects with the tools your team already uses. Find all integrations at **Settings → Integrations**. The page groups them by category and shows the live status of each one.
 
-## Available Integrations
+The full list, card states and setup steps are in [Integrations: Third-Party Apps and Services](/settings/intrgration-third-party-apps-and-services/).
 
-<CardGrid>
-  <Card title="Slack" icon="comment">
-    Get task notifications in Slack channels. Create tasks directly from Slack messages using the `/taskip` command.
-  </Card>
-  <Card title="GitHub" icon="github">
-    Link pull requests and commits to Taskip tasks. Auto-close tasks when a PR is merged.
-  </Card>
-  <Card title="Zapier" icon="puzzle">
-    Connect Taskip to 6,000+ apps. Trigger workflows when tasks are created, updated, or completed.
-  </Card>
-  <Card title="Google Calendar" icon="sun">
-    Sync task due dates to Google Calendar. See your Taskip deadlines alongside your meetings.
-  </Card>
-</CardGrid>
+## What you can connect
 
-## Setting Up Slack
+- **Email inbox** — Gmail and IMAP / Webmail mailboxes.
+- **Email delivery** — SendGrid, Mailgun, Postmark, Amazon SES, Resend and Brevo, set up in **Settings → Email & WhatsApp → Email Provider**.
+- **Payment gateways** — the methods your clients pay with, set up in **Settings → Taxes & Payments → Payment Methods**.
+- **Accounting** — Xero, QuickBooks and MYOB.
+- **Meetings & calendar** — Google Meet, Zoom and CalDAV calendars.
+- **Messaging & SMS** — WhatsApp, Twilio SMS and voice calling through Twilio Voice or Telnyx.
+- **Marketing & CRM** — ActiveCampaign and Propovoice.
+- **Analytics & tracking** — Google Tag Manager, Google Analytics (GA4), Facebook Pixel and TikTok Pixel.
+- **Automation** — Zapier.
+- **File storage** — Google Drive.
+- **Support** — Envato purchase code checks in support tickets.
+- **Form protection** — Google reCAPTCHA and Cloudflare Turnstile.
+- **AI** — bring your own OpenAI or DeepSeek key in **Settings → AI & MCP → AI Keys**.
 
-<Tabs>
-  <TabItem label="Step 1 — Connect">
-    Go to **Settings → Integrations → Slack** and click **Connect to Slack**. Authorize Taskip in the Slack OAuth screen.
-  </TabItem>
-  <TabItem label="Step 2 — Choose a channel">
-    Select which Slack channel should receive notifications. You can set different channels per project.
-  </TabItem>
-  <TabItem label="Step 3 — Configure">
-    Choose what triggers a notification: task created, status changed, due date approaching, or comment posted.
-  </TabItem>
-</Tabs>
+## Setting up an integration
 
-## Setting Up GitHub
+1. Go to **Settings → Integrations**.
+2. Pick a category filter or scroll to the integration card.
+3. Click **Connect** (or **Manage** when it is already connected).
+4. Complete the provider's sign-in or paste its credentials, then test and save.
 
-1. Go to **Settings → Integrations → GitHub**
-2. Click **Install GitHub App** and select your repository (or organization)
-3. In any Taskip task, paste a GitHub PR or issue URL in the **Linked Issues** field
-4. GitHub PR status (open, merged, closed) will sync automatically to the task
+Connected cards show **Connected**; anything that needs fixing shows **Needs attention** with a **Reconnect** button. If your plan does not include an integration, its card is dimmed and shows an **Upgrade** badge.
 
-<Aside type="note">
-  The GitHub integration requires the **Taskip GitHub App** to be installed on your repository. It's free and only requests the permissions it needs.
-</Aside>
-
-## Zapier / Webhooks
-
-For custom integrations, use Taskip's **Webhooks**:
-
-```json
-// Example webhook payload (task.created event)
-{
-  "event": "task.created",
-  "workspace": "acme-corp",
-  "task": {
-    "id": "tsk_01abc123",
-    "title": "Design new landing page",
-    "assignee": "jane@acme.com",
-    "priority": "high",
-    "dueDate": "2026-04-01"
-  }
-}
-```
-
-Go to **Settings → Webhooks → + Add Webhook**, enter your endpoint URL, and select the events to subscribe to.
+For custom integrations, see [Webhooks](/settings/webhooks/) and [API Application](/settings/api-application/).

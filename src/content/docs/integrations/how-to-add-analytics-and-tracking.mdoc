@@ -1,0 +1,51 @@
+---
+title: How To Add Analytics and Tracking
+description: >-
+  Add Google Tag Manager, Google Analytics 4, Facebook Pixel and TikTok Pixel
+  to measure visits and conversions on your client portal and public pages.
+sidebar:
+  order: 11
+---
+The **Analytics & tracking** section of **Settings → Integrations** connects the measurement tools used on your client portal and public pages. Each card opens a settings window where you paste the ID and secret or token from the provider, test the connection, and save.
+
+## Google Tag Manager
+
+1. On the **Google Tag Manager** card, click the settings icon.
+2. Enter your **GTM Container ID**, for example `GTM-XXXXXXX`. Find it in GTM under **Admin → Container Settings**.
+3. Click **Save**. The card shows **Active** with the container ID.
+4. To turn it off, open the window and click **Remove**.
+
+{% table %}
+---
+- **Tip:** You can manage Google Analytics (GA4) through GTM instead of connecting GA4 separately. Add a GA4 tag inside your GTM container.
+{% /table %}
+
+## Google Analytics (GA4)
+
+1. Open the **Google Analytics (GA4)** card.
+2. Enter the **Measurement ID**, for example `G-XXXXXXXXXX`. Find it in GA4 under **Admin → Data Streams → your stream → Measurement ID**.
+3. Enter the **API Secret** from GA4 under **Admin → Data Streams → your stream → Measurement Protocol**.
+4. Click **Save**. Once both values are saved, the card shows **Active**.
+5. Click **Test** to send a test event; the result says whether the connection is verified or the credentials are invalid.
+6. Click **Remove** to delete the saved settings.
+
+## Facebook Pixel
+
+1. Open the **Facebook Pixel** card.
+2. Enter the **Pixel ID** and the **Conversions API Token**.
+3. Optional: open **Add test event code** and paste a code from Meta Events Manager under **Test Events** to send test events.
+4. Click **Save**. The card shows **Active** once both values are saved.
+5. Click **Test** to verify the connection. Click **Remove** to delete the saved settings.
+
+## TikTok Pixel
+
+1. Open the **TikTok Pixel** card.
+2. Enter the **Pixel ID** (starts with `C`) and the **Access Token**.
+3. Click **Save**. The card shows **Active** once both values are saved.
+4. Click **Test** to send a test event. Click **Remove** to delete the saved settings.
+
+## Troubleshooting
+
+- **Test says Invalid credentials.** Copy the ID, secret or token again from the provider and paste it without extra spaces.
+- **The card stays Inactive.** Both the ID and the secret or token must be saved for the integration to count as configured.
+- **No events arrive.** Check that the correct website or stream is selected in the provider's dashboard and use the **Test** button to confirm the connection.

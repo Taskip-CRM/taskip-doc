@@ -1,0 +1,48 @@
+---
+title: How to configure Midtrans payment gateway in Taskip
+description: >-
+  Connect Midtrans to Taskip with your Server Key so clients in Indonesia can
+  pay invoices and service orders.
+sidebar:
+  order: 18
+---
+Midtrans lets clients pay invoices and service orders through a secure Midtrans checkout page. Follow these steps to connect Midtrans to Taskip.
+
+### **Step 1: Open Midtrans settings in Taskip**
+
+1. Log in to Taskip.
+2. Go to **Settings → Taxes & Payments → Payment Methods**.
+3. Click the **Midtrans** row to open **Configure Midtrans**.
+
+You can also open it from **Settings → Integrations → Payment gateways** by clicking the Midtrans card.
+
+### **Step 2: Get your Server Key from Midtrans**
+
+1. Log in to the Midtrans dashboard.
+2. Open **Settings → Access Keys** (or the equivalent Keys page in your environment).
+3. Copy the **Server Key** for Sandbox or Production, depending on whether you are testing or taking real payments.
+
+### **Step 3: Configure Midtrans in Taskip**
+
+1. In Taskip's Midtrans settings:
+   - Paste the **Server Key**.
+   - Toggle **Test Mode** if you are using the Sandbox Server Key.
+   - Enable **Is Default** if you want Midtrans as the primary payment method.
+2. Copy the **Webhook URL** from Taskip.
+3. Click **Save Changes**.
+
+### **Step 4: Configure the webhook in Midtrans**
+
+1. In the Midtrans dashboard, open **Settings → Configuration**.
+2. Paste the Taskip **Webhook URL** as the Payment Notification URL.
+3. Save the settings.
+
+### **Step 5: Test and activate Midtrans**
+
+- Create a small test invoice and pay it from the client's invoice page to confirm the payment reaches Taskip.
+- Once it works, Midtrans appears on invoices and service catalog checkout for your clients.
+
+### **Good to know**
+
+- Use the currency supported by your Midtrans account, typically IDR.
+- If payments stay pending, check that the Payment Notification URL in Midtrans matches the Webhook URL in Taskip and that **Test Mode** matches the key you entered.

@@ -1,56 +1,112 @@
 ---
 title: Payment Methods Configuration
+description: >-
+  Connect and manage the payment gateways your clients use to pay invoices and
+  service orders.
 sidebar:
   order: 3
 ---
-Payment method settings in Taskip let you control which **payment gateways** your clients can use when paying invoices and quotations.\
-\
-Proper setup helps ensure **faster payments** and a smooth checkout experience.
+Payment method settings let you control which **payment gateways** your clients can use when paying invoices and service orders. Only connected methods are offered to clients; disconnected methods are hidden from them.
 
-### **Navigation Path**
+## Open Payment Methods
 
-**Settings → Financial → Payment Method**
+Go to **Settings → Taxes & Payments → Payment Methods**. The same gateways also appear as cards in **Settings → Integrations → Payment gateways**; clicking a card there opens the matching gateway's settings sheet.
 
-![](./payment-methods-configuration/content/image-56-1024x772.png)
+You need the **Payment Methods** settings permission to change anything on this page. Roles that can view but not edit the page see it read-only.
 
-### **Payment Method Configuration**
+### **How payment methods are used**
 
-1. **Choose a payment gateway from the available options:**
-   - **Manual Payment**
-   - [**PayPal**](https://taskip.net/integration/paypal/)
-   - [**FastSpring**](https://taskip.net/integration/fastspring/)
-   - [**Stripe**](https://taskip.net/integration/stripe/)
-   - [**Razorpay**](https://taskip.net/integration/razorpay/)
-   - [**Xendit**](https://taskip.net/integration/xendit/)
-   - [\**Mollie\**](https://taskip.net/integration/moolie/)
-   - [**Square**](https://docs.taskip.net/payment-gateway/how-to-configure-square-payment-gateway/)
-   - [**GoCardless**](https://docs.taskip.net/payment-gateway/how-to-configure-gocardless-payment-gateway/)
-   - [**Paystack**](https://docs.taskip.net/payment-gateway/how-to-configure-paystack-payment-gateway/)
-   - [**Flutterwave**](https://docs.taskip.net/payment-gateway/how-to-configure-flutterwave-payment-gateway/)
-   - [**Mercado Pago**](https://docs.taskip.net/payment-gateway/how-to-configure-mercado-pago-payment-gateway/)
-   - [**SSLCommerz**](https://docs.taskip.net/payment-gateway/how-to-configure-sslcommerz-payment-gateway/)
-   - [**bKash**](https://docs.taskip.net/payment-gateway/how-to-configure-bkash-payment-gateway/)
-   - [**Authorize.net**](https://docs.taskip.net/payment-gateway/how-to-configure-authorize-net-payment-gateway/)
-   - [**Paytm**](https://docs.taskip.net/payment-gateway/how-to-configure-paytm-payment-gateway/)
-   - [**Easypaisa**](https://docs.taskip.net/payment-gateway/how-to-configure-easypaisa-payment-gateway/)
-1. **Click on your preferred payment gateway.**
+- **Invoices:** clients can pay with any connected method from the shared invoice. With **Manual Payment (Bank Transfer)** they send a transaction reference and receipt, and you confirm the payment on the invoice.
+- **Service catalog:** clients choose from your connected methods when they order a service.
+- **Disconnected methods** are not shown to clients.
 
-![](./payment-methods-configuration/content/image-54-1024x449.png)
+## Configure a payment gateway
+
+1. On the **Payment Methods** page, find the gateway in the list. Each row shows its logo, name and a **Connected** or **Disconnected** pill.
+2. Click the gateway row to open the **Configure <Gateway>** sheet.
+3. Set the **Options**:
+   - **Is Default**: offer this method first when clients pay.
+   - **Test Mode** (gateways that support it): use sandbox keys so no real money moves.
+4. Under **Credentials**, paste the keys from the gateway's own dashboard.
+5. If the gateway supports webhooks, copy the **Webhook URL** from the sheet and add it in the gateway's dashboard, together with any secret or hash it asks for.
+6. Click **Save Changes** to connect the gateway. It now appears on invoices and service catalog checkout for your clients.
+7. To turn a gateway off, open it and use **Disconnect**. Existing payments stay; new payments are no longer offered through it.
 
 {% table %}
 ---
-- **Tip:** You can enable multiple payment gateways to give clients flexible payment options.
+- **Tip:** You can connect multiple payment gateways to give clients flexible payment options and pick one as the default.
 {% /table %}
 
-3. **Enter the required account information.**
-
-![](./payment-methods-configuration/content/image-55-1024x425.png)
-
-4. **Click Save Changes to make the payment gateway available to clients.**
-
-![](./payment-methods-configuration/content/image-57.png)
+## Available gateways
 
 {% table %}
 ---
-- **Note:** Only activated payment methods will appear on invoices and checkout pages.
+- **Gateway**
+- **Guide**
+---
+- Manual Payment (Bank Transfer)
+- [How to configure Manual Payment](/payment-gateway/how-to-configure-manual-payment-gateway/)
+---
+- PayPal
+- [How to configure PayPal](/payment-gateway/how-to-configure-paypal-payment-gateway/)
+---
+- FastSpring
+- [How to configure FastSpring](/payment-gateway/how-to-configure-fastspring-payment-gateway/)
+---
+- Stripe
+- [How to configure Stripe](/payment-gateway/how-to-configure-stripe-payment-gateway/)
+---
+- Razorpay
+- [How to configure Razorpay](/payment-gateway/how-to-configure-razorpay-payment-gateway/)
+---
+- Xendit
+- [How to configure Xendit](/payment-gateway/how-to-configure-xendit-payment-gateway/)
+---
+- Mollie
+- [How to configure Mollie](/payment-gateway/how-to-configure-mollie-payment-gateway/)
+---
+- Square
+- [How to configure Square](/payment-gateway/how-to-configure-square-payment-gateway/)
+---
+- GoCardless
+- [How to configure GoCardless](/payment-gateway/how-to-configure-gocardless-payment-gateway/)
+---
+- Paystack
+- [How to configure Paystack](/payment-gateway/how-to-configure-paystack-payment-gateway/)
+---
+- Flutterwave
+- [How to configure Flutterwave](/payment-gateway/how-to-configure-flutterwave-payment-gateway/)
+---
+- Mercado Pago
+- [How to configure Mercado Pago](/payment-gateway/how-to-configure-mercado-pago-payment-gateway/)
+---
+- SSLCommerz
+- [How to configure SSLCommerz](/payment-gateway/how-to-configure-sslcommerz-payment-gateway/)
+---
+- bKash
+- [How to configure bKash](/payment-gateway/how-to-configure-bkash-payment-gateway/)
+---
+- Authorize.net
+- [How to configure Authorize.net](/payment-gateway/how-to-configure-authorize-net-payment-gateway/)
+---
+- Paytm
+- [How to configure Paytm](/payment-gateway/how-to-configure-paytm-payment-gateway/)
+---
+- Easypaisa
+- [How to configure Easypaisa](/payment-gateway/how-to-configure-easypaisa-payment-gateway/)
+---
+- Midtrans
+- [How to configure Midtrans](/payment-gateway/how-to-configure-midtrans-payment-gateway/)
 {% /table %}
+
+{% table %}
+---
+- **Note:** The exact list of gateways and the fields in each settings sheet come from the Taskip API. If a gateway is not shown in your workspace, it is not enabled for your installation or your plan does not include Payment Methods.
+{% /table %}
+
+## Troubleshooting
+
+- **A gateway shows Disconnected after saving.** Open it again and check that every required credential field is filled and saved.
+- **Payments are not marked as paid.** Copy the **Webhook URL** from the gateway's sheet into the gateway dashboard and confirm any webhook secret or hash matches what you entered in Taskip.
+- **The page is read-only.** Your role can view Payment Methods but lacks permission to edit them; ask an administrator to grant the permission.
+- **The Payment Methods page is dimmed with an Upgrade badge.** Your plan does not include the Payment Methods feature.

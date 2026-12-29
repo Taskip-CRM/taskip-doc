@@ -1,0 +1,35 @@
+---
+title: "Example: from a signed document to a finished project"
+sidebar:
+  order: 22
+---
+One workflow can follow a client from the signature to a running project. This example uses the whole chain:
+
+**Document signed → create invoice → wait until the invoice is paid → create project → assign the client and a team member → create a task → move the task to In progress → email the client.**
+
+Unlike the older inbox automations, the builder lets a single workflow cross modules, so you do not need separate workflows for each stage.
+
+### Build it
+
+1. **Trigger: Document signed.** Create a workflow and choose **Document signed** as the trigger. It starts for the contact who signed.
+2. **Create invoice.** Add the invoice lines (name, quantity, rate), a subject such as *Setup for {{contact.full_name}}*, and decide whether to send it. With **Send it** on, the client receives the invoice by email.
+3. **Wait: Until an event → Invoice paid.** Choose the event from the dropdown and set a **timeout** (for example 7 days). The contact waits here. When the invoice is paid, the workflow continues. If the timeout passes first, the contact follows the **Timeout** path, where you can add a reminder or end the workflow.
+4. **Create project.** Give it a name such as *Onboarding {{contact.full_name}}*. Leave **Make the contact the client** on, or switch it off and use the next step.
+5. **Assign client to project** (only needed if you switched the option off above).
+6. **Add team member to project.** Pick who should work on it and their role.
+7. **Create project task.** Title *Kick-off call*, a due date, and an assignee.
+8. **Change project task status.** Move the task to **In progress**.
+9. **Send email.** Write it in the editor and use **Insert merge field → Earlier steps → Project name**, for example *Your project {{vars.project_title}} is ready*.
+10. Click **Test with a contact** to preview each step without sending anything, then **Publish**.
+
+### Why it works
+
+- Each project step uses the project made earlier in the same run, so you never have to pick it again.
+- The **Wait until Invoice paid** step resumes only for the same contact, so one client's payment never moves another client's workflow.
+- If a step fails (for example no project exists yet), the run stops with a clear reason in **Execution logs**, and the person chosen under **Notify when a step fails** is told.
+
+### Variations
+
+- Use **Service order paid** instead of an invoice for service catalog orders.
+- Use **Ticket created** as the trigger to open a project for a big support request.
+- Add an **If / else** after the payment to choose a different project depending on the deal amount or a contact tag.

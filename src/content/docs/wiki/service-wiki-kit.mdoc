@@ -1,0 +1,43 @@
+---
+title: Service wiki kit
+sidebar:
+  order: 7
+---
+A wiki kit is a set of pages attached to a service in your service catalog. When someone orders the service and a project is created for the order, the kit pages are copied into that project's **Wiki** tab, filled in with the order's details. Use it for the welcome guide, the brief questionnaire, or "what happens next" for every client who buys that service.
+
+### Set up a kit
+
+1. Open the service and go to its **Wiki kit** tab.
+2. Under **Kit pages**, click **New kit page**, give it a title and write the content.
+3. Add variables where the order's details should appear (see below). Click a variable to copy it.
+4. Choose **Who sees it in the project**: **Team** (only your team) or **Team + client** (your team and the ordering client).
+5. Save. Kit pages can be reordered with **Move up** and **Move down**, and edited or deleted from **Page actions**.
+
+**Publishing** applies to the whole kit:
+
+- **Publish when ready**: team pages publish as soon as the order's project is created. Client pages stay drafts until the order is paid, then publish.
+- **Keep as drafts**: copies start as drafts, and you publish them yourself.
+
+### Variables
+
+Type these in a kit page. The copy in the project shows the order's details instead.
+
+| Variable | Becomes |
+|---|---|
+| `{{client.company}}` | The client's company (or the buyer's name). |
+| `{{order.number}}` | The order number. |
+| `{{package.name}}` | The package that was ordered. |
+| `{{package.delivery}}` | The package's delivery time. |
+| `{{package.revisions}}` | The number of revisions in the package. |
+
+### Good to know
+
+- **Once per project.** The kit is copied when the order's project is created. Renewals never copy the kit again.
+- **Changes to the kit** apply to new orders. Pages already copied into projects stay as they are. Deleting a kit page means new orders no longer get it.
+- **Copied pages show where they came from**: **From order #1042** on the project page.
+- The kit needs the **Wiki** module on your plan.
+
+### Related pages
+
+- [Project wiki pages](/wiki/project-wiki-pages/)
+- [Introduction to service orders](/service-catalog/introduction-to-service-orders/)

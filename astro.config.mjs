@@ -31,6 +31,7 @@ export default defineConfig({
         { label: 'Project Management', autogenerate: { directory: 'project-management' } },
         { label: 'Reports', autogenerate: { directory: 'reports' } },
         { label: 'Documents', autogenerate: { directory: 'documents' } },
+        { label: 'Wiki', autogenerate: { directory: 'wiki' } },
         { label: 'Forms', autogenerate: { directory: 'forms' } },
         { label: 'Emails', autogenerate: { directory: 'emails' } },
         { label: 'Discussion', autogenerate: { directory: 'discussion' } },

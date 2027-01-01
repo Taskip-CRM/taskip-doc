@@ -127,6 +127,9 @@ export default config({
     // ── Documents ────────────────────────────────────────────
     documents: docCollection('Documents', 'documents'),
 
+    // ── Wiki ──────────────────────────────────────────────────
+    wiki: docCollection('Wiki', 'wiki'),
+
     // ── Forms ────────────────────────────────────────────────
     forms: docCollection('Forms', 'forms'),
 
